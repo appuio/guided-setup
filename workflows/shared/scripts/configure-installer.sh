@@ -69,13 +69,13 @@ configure_installer() {
   fi
   registry_password=$(vault kv get -format=json \
     "clusters/kv/${INPUT_commodore_tenant_id}/${INPUT_commodore_cluster_id}/steward" \
-    | jq -r '.data.data.token' | tr -d '\n' | sha256sum | cut -d ' ' -f1)
+    | jq -er '.data.data.token' | tr -d '\n' | sha256sum | cut -d ' ' -f1)
   pull_secret=$(jq -r -n -c \
     --argjson pull "${INPUT_redhat_pull_secret}" \
     --arg registry_password "$registry_password" \
     --arg cluster_id "${prefix}${INPUT_commodore_cluster_id}" \
     '{
-      "auths": $pull.auths + {"icr-mirror.vshn.net":{"auth":"\($cluster_id):\($registry_password)"|@base64}}
+      "auths": ($pull.auths + {"icr-mirror.vshn.net":{"auth":"\($cluster_id):\($registry_password)"|@base64}})
     }')
 
   cat > "${installer_dir}/install-config.yaml" <<EOF
