@@ -112,7 +112,7 @@ spells:
       old_image_href=$(jq -n -r --argjson resp "$images_resp" --arg slug "$image_slug" \
         '$resp[] |select(.slug == $slug) | .href')
       target_zones=$(jq -n -r --argjson zones "$target_zones" \
-        --arg existing "$zones" '$zones + ($existing | split("\\s+"; null)) | unique')
+        --arg existing "$zones" '$zones + ($existing | split("\\s+"; null))')
     fi
 
     mc alias set \
