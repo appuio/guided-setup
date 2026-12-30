@@ -148,7 +148,7 @@ spells:
       --json "$import_req")
 
     echo "Waiting for import to complete..."
-    import_id=$(jq -n -r --argjson import "$import_resp" '$import.uuid')
+    import_id=$(jq -n -r --argjson resp "$import_resp" '$resp.uuid')
     import_done=false
     status="initializing"
     step_exit=0
