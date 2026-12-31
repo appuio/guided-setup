@@ -44,7 +44,7 @@ configure_installer() {
     fi
 
     vault kv put "clusters/kv/${INPUT_commodore_tenant_id}/${INPUT_commodore_cluster_id}/${cloud_provider}/ssh" \
-      private_key="$($base64_no_wrap "$ssh_private_key")"
+      private_key="$($base64_no_wrap < "$ssh_private_key")"
   fi
 
   echo Adding SSH private key to ssh-agent...
