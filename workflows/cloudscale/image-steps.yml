@@ -112,7 +112,7 @@ spells:
       old_image_href=$(jq -n -r --argjson resp "$images_resp" --arg slug "$image_slug" \
         '$resp[] |select(.slug == $slug) | .href')
       target_zones=$(jq -n -r --argjson zones "$target_zones" \
-        --arg zone "$INPUT_csp_region}1" '$zones + [$zone]')
+        --arg existing "$zones" '$zones + ($existing | split("\\s+"; null))')
     fi
 
     mc alias set \
@@ -148,7 +148,7 @@ spells:
       --json "$import_req")
 
     echo "Waiting for import to complete..."
-    import_id=$(jq -n -r --argjson import "$import_resp" '$import.uuid')
+    import_id=$(jq -n -r --argjson resp "$import_resp" '$resp.uuid')
     import_done=false
     status="initializing"
     step_exit=0
